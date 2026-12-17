@@ -1,10 +1,14 @@
 import { ImageResponse } from "next/og"
+import { readFile } from "fs/promises"
+import { join } from "path"
 
-// Favicon: the nav's red "$" monogram. Colors mirror term-accent / term-bg.
+// Favicon: a hand-lettered "B" in a black box.
 export const size = { width: 32, height: 32 }
 export const contentType = "image/png"
 
-export default function Icon() {
+export default async function Icon() {
+  const hand = await readFile(join(process.cwd(), "assets/fonts/PatrickHand-Regular.ttf"))
+
   return new ImageResponse(
     (
       <div
@@ -14,15 +18,18 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#ef4444",
-          color: "#0f0d0c",
-          fontSize: 22,
-          fontWeight: 700,
+          backgroundColor: "#fff",
+          border: "3px solid #111",
+          borderRadius: 4,
+          color: "#111",
+          fontFamily: "Hand",
+          fontSize: 26,
+          lineHeight: 1,
         }}
       >
-        $
+        B
       </div>
     ),
-    size,
+    { ...size, fonts: [{ name: "Hand", data: hand, weight: 400, style: "normal" }] },
   )
 }
