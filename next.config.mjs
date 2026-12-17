@@ -1,12 +1,17 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  images: {
-    unoptimized: true,
-  },
+  // The site is one page. Addresses from the previous multi-page site land on the
+  // closest part of it instead of a 404. Temporary (307) on purpose: the old pages
+  // are archived, not deleted, so these stay easy to undo.
   async redirects() {
     return [
-      // /job-fit is superseded by the JD mode inside /chat
-      { source: "/job-fit", destination: "/chat", permanent: true },
+      { source: "/about", destination: "/#about", permanent: false },
+      { source: "/contact", destination: "/#about", permanent: false },
+      { source: "/projects", destination: "/#projects", permanent: false },
+      { source: "/blog", destination: "/", permanent: false },
+      { source: "/blog/:slug*", destination: "/", permanent: false },
+      { source: "/chat", destination: "/", permanent: false },
+      { source: "/job-fit", destination: "/", permanent: false },
     ]
   },
 }

@@ -5,7 +5,7 @@ import globals from "globals"
 export default [
   // Ignore build output
   {
-    ignores: [".next/**", "node_modules/**", "out/**"],
+    ignores: [".next/**", "node_modules/**", "out/**", "archive/**", "local-dashboard/**", "next-env.d.ts"],
   },
   // TypeScript + Next.js rules (without the broken react/display-name)
   ...tseslint.configs.recommended,

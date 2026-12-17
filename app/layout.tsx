@@ -1,81 +1,59 @@
 import type React from "react"
-import type { Metadata } from "next"
-import { JetBrains_Mono } from "next/font/google"
-import { GeistSans } from "geist/font/sans"
-import "./globals.css"
-import Layout from "@/components/layout"
+import type { Metadata, Viewport } from "next"
+import { Patrick_Hand } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
+import "./globals.css"
 
-// Geist Sans from the geist npm package — exposes CSS var "--font-geist-sans"
-// Tailwind fontFamily.sans references that same var.
-
-const jetbrainsMono = JetBrains_Mono({
+// Hand-lettered face for the name and section headings. Body text uses the system font.
+const hand = Patrick_Hand({
+  weight: "400",
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-hand",
   display: "swap",
 })
+
+const DESCRIPTION =
+  "Brian Best is a principal software developer at Axonify in Waterloo, Ontario."
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://brianbest.com"),
   title: {
-    default: "Brian Best | Principal Software Developer",
+    default: "Brian Best | Principal Software Developer at Axonify",
     template: "%s | Brian Best",
   },
-  description:
-    "Personal website and blog of Brian Best — Principal Software Developer building agentic AI, MCP integrations, and production LLM systems.",
+  description: DESCRIPTION,
   authors: [{ name: "Brian Best", url: "https://brianbest.com" }],
   creator: "Brian Best",
   publisher: "Brian Best",
-  keywords: [
-    "Brian Best",
-    "Principal Software Developer",
-    "Agentic AI",
-    "LLM",
-    "MCP",
-    "Model Context Protocol",
-    "AI engineering",
-    "TypeScript",
-    "Next.js",
-  ],
-  alternates: {
-    canonical: "/",
-    types: {
-      "application/rss+xml": [{ url: "/rss.xml", title: "RSS Feed" }],
-    },
-  },
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: "Brian Best",
-    locale: "en_US",
+    locale: "en_CA",
     url: "https://brianbest.com",
+    description: DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
     creator: "@brianbest",
     site: "@brianbest",
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: { index: true, follow: true },
 }
 
-export const viewport = {
-  themeColor: "#0f0d0c",
-  colorScheme: "dark",
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
+  colorScheme: "light",
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${GeistSans.variable} ${jetbrainsMono.variable} bg-term-bg text-term-fg font-sans min-h-screen`}
-      >
-        <Layout>{children}</Layout>
+    <html lang="en" className={hand.variable}>
+      <body>
+        <a href="#main" className="skip">
+          Skip to content
+        </a>
+        {children}
         <Analytics />
       </body>
     </html>
