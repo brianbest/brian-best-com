@@ -46,7 +46,7 @@ There are no environment variables.
 | Colours, fonts, spacing | `app/globals.css` |
 | Page title | `app/layout.tsx` |
 | The one-line description used in link previews, and the site address | `lib/site.ts` |
-| The link-preview image and favicon | `app/opengraph-image.tsx`, `app/icon.tsx` |
+| The link-preview image and icons | `app/opengraph-image.tsx`, `app/icon.tsx`, `app/apple-icon.tsx` |
 | Redirects from old addresses | `next.config.mjs` |
 
 `lib/career-profile.ts` holds much more than the page shows (skills, education, awards,

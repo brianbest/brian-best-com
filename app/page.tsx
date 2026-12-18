@@ -61,7 +61,9 @@ export default async function Home() {
           </p>
           <p>I build coding agents, AI code review tooling, and evals for AI features.</p>
           <p>
-            The best place to find me is <a href={LINKS.linkedin}>LinkedIn</a>.
+            The best place to find me is <a href={LINKS.linkedin}>LinkedIn</a>. I&rsquo;m also on{" "}
+            <a href={LINKS.threads}>Threads</a>, <a href={LINKS.youtube}>YouTube</a>, and{" "}
+            <a href={LINKS.github}>GitHub</a>.
           </p>
         </div>
       </header>
@@ -146,11 +148,14 @@ export default async function Home() {
       </main>
 
       <footer>
-        <p>
-          &copy; {new Date().getFullYear()} Brian Best &middot;{" "}
-          <a href={LINKS.linkedin}>LinkedIn</a> &middot; <a href={LINKS.threads}>Threads</a>{" "}
-          &middot; <a href={LINKS.youtube}>YouTube</a> &middot; <a href={LINKS.github}>GitHub</a>
-        </p>
+        <p>&copy; {new Date().getFullYear()} Brian Best</p>
+        <nav aria-label="Profiles">
+          {FIND_ME.map((link) => (
+            <a key={link.name} href={link.href}>
+              {link.name}
+            </a>
+          ))}
+        </nav>
       </footer>
     </div>
   )
