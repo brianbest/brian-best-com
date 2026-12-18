@@ -68,7 +68,7 @@ const PERSON = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={hand.variable}>
+    <html lang="en-CA" className={hand.variable}>
       <body>
         <a href="#main" className="skip">
           Skip to content

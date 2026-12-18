@@ -32,8 +32,12 @@ test.describe("home page", () => {
       page.locator("header").getByText("coding agents, AI code review tooling, and evals"),
     ).toBeVisible()
 
-    // The first link a visitor meets is LinkedIn.
-    await expect(page.locator("header a").first()).toHaveAttribute("href", LINKEDIN)
+    // The first link a visitor meets is LinkedIn, and the other profiles follow it.
+    const headerLinks = page.locator("header a")
+    await expect(headerLinks.first()).toHaveAttribute("href", LINKEDIN)
+    await expect(headerLinks).toHaveCount(4)
+    await expect(page.locator("header").getByRole("link", { name: "Threads" })).toHaveAttribute("href", THREADS)
+    await expect(page.locator("header").getByRole("link", { name: "YouTube" })).toHaveAttribute("href", YOUTUBE)
 
     expect(errors).toEqual([])
   })
@@ -106,6 +110,18 @@ test.describe("home page", () => {
     await page.getByRole("navigation").getByRole("link", { name: "Previous roles" }).click()
     await expect(page).toHaveURL(/#roles$/)
     await expect(page.locator("#roles-heading")).toBeInViewport()
+  })
+
+  test("stand-alone links are big enough to tap on a phone", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 740 })
+    await page.goto("/")
+    const links = page.locator("nav a, .links a")
+    const count = await links.count()
+    expect(count).toBeGreaterThanOrEqual(11)
+    for (let i = 0; i < count; i++) {
+      const box = await links.nth(i).boundingBox()
+      expect(box?.height, await links.nth(i).textContent() ?? "").toBeGreaterThanOrEqual(24)
+    }
   })
 
   test("fits a phone screen without sideways scrolling", async ({ page }) => {
