@@ -1,4 +1,3 @@
-import { StickFigure } from "@/components/stick-figure"
 import { careerProfile } from "@/lib/career-profile"
 import { LINKS } from "@/lib/links"
 import { getProjects } from "@/lib/projects"
@@ -15,6 +14,34 @@ const FIND_ME = [
   { name: "GitHub", href: LINKS.github, note: "code and projects" },
 ]
 
+const WORK = [
+  {
+    name: "AI code review and developer tooling",
+    detail:
+      "I design and tune AI-assisted code review, balancing cost, accuracy, and safety so automated review earns engineers\u2019 trust.",
+  },
+  {
+    name: "Evals and benchmarking",
+    detail:
+      "I build evaluation and load-testing harnesses for AI features, because a model change without a benchmark is a guess.",
+  },
+  {
+    name: "Coding agents, several at a time",
+    detail:
+      "I run multiple AI coding agents in parallel every day, build the tooling that keeps them reliable, and prototype fast.",
+  },
+  {
+    name: "Hands-on across the stack",
+    detail:
+      "Backend services, modernizing legacy front ends to React, architecture calls, and stepping in when a high-stakes customer demo or escalation has to land.",
+  },
+  {
+    name: "Helping the wider team adopt AI",
+    detail:
+      "I help lead our internal AI engineering community and our shared standards for working with coding agents.",
+  },
+]
+
 export default async function Home() {
   const projects = await getProjects()
   const roles = careerProfile.experiences
@@ -27,15 +54,12 @@ export default async function Home() {
           <path d="M0.8 1.6 C30 0.4 70 2.2 99.3 0.9 C99.9 30 98.7 70 99.2 98.8 C70 99.6 30 98.2 0.9 99.1 C0.2 70 1.5 30 0.8 1.6 Z" />
         </svg>
 
-        <div className="panel-figure" title="Not to scale. In real life I have a face.">
-          <StickFigure />
-        </div>
-
         <div className="panel-text">
           <h1>Brian Best</h1>
           <p className="lede">
             I&rsquo;m a principal software developer at Axonify in Waterloo, Ontario.
           </p>
+          <p>I build coding agents, AI code review tooling, and evals for AI features.</p>
           <p>
             The best place to find me is <a href={LINKS.linkedin}>LinkedIn</a>.
           </p>
@@ -62,8 +86,18 @@ export default async function Home() {
             I got here the long way. I started in radio broadcasting, moved into web development,
             co-founded a startup, and then spent six years at Axonify going from developer to
             principal. Years of live radio turned out to be good practice for explaining
-            complicated systems to people.
+            complicated systems to people. I still do that: at work, in the occasional talk, and
+            now and then on <a href={LINKS.youtube}>YouTube</a>.
           </p>
+
+          <h3>What I work on</h3>
+          <ul className="work">
+            {WORK.map((item) => (
+              <li key={item.name}>
+                <strong>{item.name}.</strong> {item.detail}
+              </li>
+            ))}
+          </ul>
 
           <h3>Where to find me</h3>
           <ul className="links">

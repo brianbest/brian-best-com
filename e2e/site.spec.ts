@@ -28,10 +28,39 @@ test.describe("home page", () => {
       page.getByText("principal software developer at Axonify in Waterloo, Ontario"),
     ).toBeVisible()
 
+    await expect(
+      page.locator("header").getByText("coding agents, AI code review tooling, and evals"),
+    ).toBeVisible()
+
     // The first link a visitor meets is LinkedIn.
     await expect(page.locator("header a").first()).toHaveAttribute("href", LINKEDIN)
 
     expect(errors).toEqual([])
+  })
+
+  test("the link-preview description says what Brian builds", async ({ page }) => {
+    await page.goto("/")
+    for (const selector of ['meta[name="description"]', 'meta[property="og:description"]']) {
+      const content = await page.locator(selector).getAttribute("content")
+      expect(content).toContain("principal software developer at Axonify in Waterloo, Ontario")
+      expect(content).toContain("coding agents, AI code review tooling, and evals")
+    }
+  })
+
+  test("the About section lists what Brian works on", async ({ page }) => {
+    await page.goto("/")
+    const work = page.locator("#about ul.work > li")
+
+    await expect(work).toHaveCount(5)
+    for (const topic of [
+      "AI code review and developer tooling",
+      "Evals and benchmarking",
+      "Coding agents, several at a time",
+      "Hands-on across the stack",
+      "Helping the wider team adopt AI",
+    ]) {
+      await expect(work.filter({ hasText: topic })).toHaveCount(1)
+    }
   })
 
   test("the About section points to Threads, LinkedIn and YouTube", async ({ page }) => {
@@ -39,9 +68,11 @@ test.describe("home page", () => {
     const about = page.locator("#about")
 
     await expect(about.getByRole("heading", { name: "About", exact: true })).toBeVisible()
-    await expect(about.getByRole("link", { name: "Threads" })).toHaveAttribute("href", THREADS)
-    await expect(about.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", LINKEDIN)
-    await expect(about.getByRole("link", { name: "YouTube" })).toHaveAttribute("href", YOUTUBE)
+    // "Where to find me". The bio above it also mentions YouTube in passing.
+    const findMe = about.locator("ul.links")
+    await expect(findMe.getByRole("link", { name: "Threads" })).toHaveAttribute("href", THREADS)
+    await expect(findMe.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", LINKEDIN)
+    await expect(findMe.getByRole("link", { name: "YouTube" })).toHaveAttribute("href", YOUTUBE)
   })
 
   test("lists every previous role", async ({ page }) => {
@@ -59,6 +90,9 @@ test.describe("home page", () => {
       await expect(roles.getByRole("heading", { name: heading })).toBeVisible()
     }
     await expect(roles.getByText("2026 – present (current)")).toBeVisible()
+    await expect(roles.getByText(/Still hands-on: shipping end-to-end features/)).toBeVisible()
+    await expect(roles.getByText(/owning a technical area rather than managing a team/)).toBeVisible()
+    await expect(roles.getByText("LLM agent capabilities")).toHaveCount(0)
   })
 
   test("has no writing or blog section", async ({ page }) => {

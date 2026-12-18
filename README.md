@@ -5,7 +5,7 @@ developer at Axonify in Waterloo, Ontario), points to LinkedIn, Threads, YouTube
 and lists his previous roles and side projects.
 
 The look is deliberately simple: black text on a white page, a hand-lettered name and
-headings, a stick figure, and ordinary blue links. No dark theme, no animation, no blog.
+headings, and ordinary blue links. No dark theme, no animation, no blog.
 
 ## Tech stack
 
@@ -43,9 +43,9 @@ There are no environment variables.
 | Previous roles (titles, dates, summaries) | `experiences` in `lib/career-profile.ts` |
 | Side projects | one markdown file per project in `content/projects/` |
 | Colours, fonts, spacing | `app/globals.css` |
-| Page title and description | `app/layout.tsx` |
+| Page title | `app/layout.tsx` |
+| The one-line description used in link previews | `lib/site.ts` |
 | The link-preview image and favicon | `app/opengraph-image.tsx`, `app/icon.tsx` |
-| The stick figure | `components/stick-figure.tsx` |
 | Redirects from old addresses | `next.config.mjs` |
 
 `lib/career-profile.ts` holds much more than the page shows (skills, education, awards,

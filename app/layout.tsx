@@ -2,6 +2,7 @@ import type React from "react"
 import type { Metadata, Viewport } from "next"
 import { Patrick_Hand } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
+import { DESCRIPTION } from "@/lib/site"
 import "./globals.css"
 
 // Hand-lettered face for the name and section headings. Body text uses the system font.
@@ -11,9 +12,6 @@ const hand = Patrick_Hand({
   variable: "--font-hand",
   display: "swap",
 })
-
-const DESCRIPTION =
-  "Brian Best is a principal software developer at Axonify in Waterloo, Ontario."
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://brianbest.com"),

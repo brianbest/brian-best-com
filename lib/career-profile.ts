@@ -162,6 +162,9 @@ export const careerProfile: CareerProfile = {
       "Multi-agent orchestration and agent-augmented engineering workflows",
       "Support automation: pre-emptive investigation at ticket creation (logs, error extraction, RAG over past issues)",
       "System-health and observability tooling shared across the engineering org",
+      "AI-assisted code review, tuned for cost, accuracy, and safety",
+      "Evaluation and load-testing harnesses for AI features",
+      "Internal AI engineering community and shared standards for working with coding agents",
     ],
   },
 
@@ -228,8 +231,13 @@ ecosystem with Java and Python alongside it, and experience across the stack fro
       location: "Waterloo, ON (Remote)",
       startDate: "Feb 2026",
       endDate: null,
-      summary: "Own technical strategy for AI-driven automation across the Axonify platform — internal agent platform and customer-facing LLM features — with compliance, observability, and rollout as first-class concerns.",
+      summary: "Own technical strategy for AI-driven automation across the Axonify platform — internal agent platform and customer-facing LLM features — with compliance, observability, and rollout as first-class concerns. Still hands-on: shipping end-to-end features, making architecture calls, reviewing code across teams, and stepping in on high-stakes customer escalations and demos.",
       highlights: [
+        "Stay hands-on across the stack — backend services, modernizing legacy front ends to React, architecture calls, code review across teams, and high-stakes customer escalations and demos",
+        "Design and tune AI-assisted code review, balancing cost, accuracy, and safety so automated review earns engineers' trust",
+        "Build evaluation and load-testing harnesses for AI features — a model change without a benchmark is a guess",
+        "Help lead the internal AI engineering community and shared standards for working with coding agents",
+        "Run multiple AI coding agents in parallel daily, and build the tooling that keeps them reliable",
         "Co-lead an internal platform of LLM coding agents that implement, test, and review changes against the production codebase — agents run behind scoped MCP tool access with credential isolation and full audit logging",
         "Ship LLM capabilities into customer-facing learner and admin workflows (retrieval pipelines, tool-calling, conversational UX) gated by evals and compliance review",
         "Architect MCP integrations so agents can query codebase and internal tooling without broad credential exposure — least-privilege tool scopes, per-tool approval, structured audit trails",
@@ -254,9 +262,9 @@ ecosystem with Java and Python alongside it, and experience across the stack fro
       location: "Waterloo, ON (Remote)",
       startDate: "Feb 2022",
       endDate: "Feb 2026",
-      summary: "Promoted to technical lead. Built the foundational retrieval and context-gathering infrastructure that now powers the platform's LLM agent capabilities, and stood up the first generation of AI-assisted support tooling.",
+      summary: "Promoted to technical lead, owning a technical area rather than managing a team. Built foundational retrieval and context-gathering infrastructure, and stood up the first generation of AI-assisted support tooling.",
       highlights: [
-        "Designed and built the foundational retrieval and context-gathering infrastructure that now powers the platform's LLM agent capabilities",
+        "Designed and built foundational retrieval and context-gathering infrastructure that later AI work was built on",
         "Stood up the first generation of AI-assisted customer-support tooling; validated cost, latency, and accuracy tradeoffs across multiple model providers before committing to a production architecture",
         "Mentored intermediate and junior developers, contributed to hiring rubrics, and ran cross-team technical reviews",
         "Delivered platform features across Java/JavaScript/SQL on Google Cloud Platform serving millions of enterprise learners across regulated industries (healthcare, retail, food service)",
@@ -264,8 +272,8 @@ ecosystem with Java and Python alongside it, and experience across the stack fro
       starNarratives: [
         {
           situation: "Axonify wanted to bring LLM capabilities to the product, but there was no infrastructure to feed models reliable, relevant context from the codebase and platform data.",
-          action: "Designed and built the foundational retrieval and context-gathering infrastructure now underpinning the platform's LLM agents, and stood up the first AI-assisted support tooling — validating cost, latency, and accuracy tradeoffs across multiple model providers first.",
-          result: "Created the retrieval backbone that later LLM agent and support-automation work was built on, and de-risked the production architecture before committing to it.",
+          action: "Designed and built the foundational retrieval and context-gathering infrastructure that later AI work was built on, and stood up the first AI-assisted support tooling — validating cost, latency, and accuracy tradeoffs across multiple model providers first.",
+          result: "Created the retrieval backbone that later AI and support-automation work was built on, and de-risked the production architecture before committing to it.",
           learning: "Getting the retrieval and context layer right is what separates a reliable production AI system from a flashy prototype.",
         },
       ],

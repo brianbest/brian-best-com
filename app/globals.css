@@ -119,9 +119,6 @@ section {
 
 .panel {
   position: relative;
-  display: flex;
-  align-items: center;
-  gap: 28px;
   padding: 28px 32px;
 }
 
@@ -142,19 +139,17 @@ section {
   vector-effect: non-scaling-stroke;
 }
 
-.panel-figure {
-  flex: none;
-  line-height: 0;
+.panel-text p {
+  margin: 0 0 8px;
 }
 
-.panel-text p {
-  margin: 0;
+.panel-text p:last-child {
+  margin-bottom: 0;
 }
 
 .panel-text .lede {
   font-size: 21px;
   line-height: 1.4;
-  margin-bottom: 8px;
 }
 
 /* ── Jump links ───────────────────────────────────────────────────── */
@@ -173,13 +168,18 @@ section {
   margin-top: 28px;
 }
 
-.links {
+.links,
+.work {
   margin: 8px 0 0;
   padding-left: 22px;
 }
 
 .links li {
   margin-bottom: 6px;
+}
+
+.work li {
+  margin-bottom: 10px;
 }
 
 /* ── Roles and projects ───────────────────────────────────────────── */
@@ -232,13 +232,7 @@ footer p {
   }
 
   .panel {
-    gap: 16px;
     padding: 20px 18px;
-  }
-
-  .panel-figure svg {
-    width: 56px;
-    height: auto;
   }
 
   h1 {
