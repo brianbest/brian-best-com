@@ -10,7 +10,7 @@ function collectConsoleErrors(page: Page): string[] {
     if (msg.type() !== "error") return
     const url = msg.location().url
     // Vercel Analytics' script only exists on Vercel deployments, not locally.
-    if (url.includes("/_vercel/")) return
+    if (url.includes("/_vercel/") || msg.text().includes("/_vercel/")) return
     errors.push(`${msg.text()}${url ? ` (${url})` : ""}`)
   })
   return errors
@@ -152,7 +152,7 @@ test.describe("machine-readable routes", () => {
     const imageUrl = await page.locator('meta[property="og:image"]').getAttribute("content")
     expect(imageUrl).toBeTruthy()
 
-    // metadataBase makes the URL absolute (https://brianbest.com/...);
+    // metadataBase makes the URL absolute (https://www.brianbest.com/...);
     // fetch its path against the server under test instead.
     const { pathname, search } = new URL(imageUrl as string)
     const imageResponse = await page.request.get(pathname + search)
@@ -160,9 +160,38 @@ test.describe("machine-readable routes", () => {
     expect(imageResponse.headers()["content-type"]).toContain("image/png")
   })
 
+  test("canonical and preview addresses use the host that serves the site", async ({ page }) => {
+    await page.goto("/")
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      "https://www.brianbest.com",
+    )
+    const image = await page.locator('meta[property="og:image"]').getAttribute("content")
+    expect(image).toMatch(/^https:\/\/www\.brianbest\.com\/opengraph-image/)
+  })
+
+  test("describes Brian to search engines as structured data", async ({ page }) => {
+    await page.goto("/")
+    const json = await page.locator('script[type="application/ld+json"]').textContent()
+    const person = JSON.parse(json as string)
+
+    expect(person["@type"]).toBe("Person")
+    expect(person.name).toBe("Brian Best")
+    expect(person.jobTitle).toBe("Principal Software Developer")
+    expect(person.worksFor.name).toBe("Axonify")
+    expect(person.sameAs).toEqual(expect.arrayContaining([LINKEDIN, THREADS, YOUTUBE]))
+  })
+
+  test("sends basic security headers", async ({ request }) => {
+    const headers = (await request.get("/")).headers()
+    expect(headers["x-content-type-options"]).toBe("nosniff")
+    expect(headers["x-frame-options"]).toBe("DENY")
+    expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin")
+  })
+
   test("sitemap.xml lists only the home page", async ({ request }) => {
     const body = await (await request.get("/sitemap.xml")).text()
-    expect(body).toContain("<loc>https://brianbest.com/</loc>")
+    expect(body).toContain("<loc>https://www.brianbest.com/</loc>")
     expect(body).not.toContain("/blog")
     expect(body.match(/<loc>/g)).toHaveLength(1)
   })
@@ -170,7 +199,7 @@ test.describe("machine-readable routes", () => {
   test("robots.txt allows crawling and points at the sitemap", async ({ request }) => {
     const body = await (await request.get("/robots.txt")).text()
     expect(body).toContain("Allow: /")
-    expect(body).toContain("Sitemap: https://brianbest.com/sitemap.xml")
+    expect(body).toContain("Sitemap: https://www.brianbest.com/sitemap.xml")
   })
 
   test("llms-full.txt serves the profile and projects as plain text", async ({ request }) => {
