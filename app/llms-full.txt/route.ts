@@ -1,6 +1,7 @@
 import { getProjects } from "@/lib/projects"
 import { getPublicProfileAsText } from "@/lib/career-profile"
 import { LINKS } from "@/lib/links"
+import { DESCRIPTION } from "@/lib/site"
 
 // Content is read from the filesystem at build time; regenerated on deploy.
 export const dynamic = "force-static"
@@ -26,7 +27,7 @@ ${project.content?.trim() ?? ""}`,
 
   const body = `# brianbest.com — full site content for LLMs
 
-Brian Best is a principal software developer at Axonify in Waterloo, Ontario.
+${DESCRIPTION}
 This file contains his career profile and side projects in plain text.
 
 LinkedIn: ${LINKS.linkedin}
