@@ -16,7 +16,8 @@ headings, and ordinary blue links. No dark theme, no animation, no blog.
 
 ## Getting started
 
-Needs Node.js 20 or newer.
+Needs Node.js 22 or newer (Vercel builds with 22). Use npm: `package-lock.json` is the
+only lockfile, so the versions tested here are the versions deployed.
 
 ```bash
 npm install
@@ -44,7 +45,7 @@ There are no environment variables.
 | Side projects | one markdown file per project in `content/projects/` |
 | Colours, fonts, spacing | `app/globals.css` |
 | Page title | `app/layout.tsx` |
-| The one-line description used in link previews | `lib/site.ts` |
+| The one-line description used in link previews, and the site address | `lib/site.ts` |
 | The link-preview image and favicon | `app/opengraph-image.tsx`, `app/icon.tsx` |
 | Redirects from old addresses | `next.config.mjs` |
 
